@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { EquipmentZone } from './EquipmentZone.js';
-import type { BatchRecord } from './BatchRecord.js';
+import type { Isco8160ConceptNode } from './Isco8160ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,39 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ProductionLine {
+export namespace Isco8160CrosswalkEdge {
   export type PropertyKeys =
-    | 'batchId'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
-    | 'facilityLocation'
     | 'governanceStatus'
-    | 'isActive'
-    | 'lastInspection'
-    | 'lineId'
-    | 'lineName'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly line: $SingleLinkAccessor<BatchRecord>;
-    readonly zones: EquipmentZone.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco8160ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly batchId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -64,39 +76,39 @@ export namespace ProductionLine {
     /**
      *   property status: active
      *
-     *   display name: 'FacilityLocation'
-     */
-    readonly facilityLocation: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'MappingRelation'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastInspection'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastInspection: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LineId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly lineId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LineName'
+     *   display name: 'TargetConceptCode'
      */
-    readonly lineName: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace ProductionLine {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ProductionLine, ProductionLine.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco8160CrosswalkEdge, Isco8160CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProductionLine.Props = keyof ProductionLine.Props,
-  > = $Osdk.Instance<ProductionLine, OPTIONS, K>;
+    K extends keyof Isco8160CrosswalkEdge.Props = keyof Isco8160CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco8160CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProductionLine.Props = keyof ProductionLine.Props,
+    K extends keyof Isco8160CrosswalkEdge.Props = keyof Isco8160CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ProductionLine extends $ObjectTypeDefinition {
+export interface Isco8160CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ProductionLine';
-  primaryKeyApiName: 'lineId';
+  apiName: 'Isco8160CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ProductionLine.ObjectSet;
-    props: ProductionLine.Props;
-    linksType: ProductionLine.Links;
-    strictProps: ProductionLine.StrictProps;
-    requiredProps: 'lineId';
-    apiName: 'ProductionLine';
-    description: 'A physical food processing line monitored by a robot, containing equipment zones and governed by the Food Processing Governor.';
-    displayName: 'Production Line';
+    objectSet: Isco8160CrosswalkEdge.ObjectSet;
+    props: Isco8160CrosswalkEdge.Props;
+    linksType: Isco8160CrosswalkEdge.Links;
+    strictProps: Isco8160CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco8160CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-8160 concepts to external registries.';
+    displayName: 'ISCO-8160 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,31 +160,42 @@ export interface ProductionLine extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      line: $ObjectMetadata.Link<BatchRecord, false>;
-      zones: $ObjectMetadata.Link<EquipmentZone, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco8160ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'lineId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'CanonicalTargetId'
        */
-      batchId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,39 +211,39 @@ export interface ProductionLine extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FacilityLocation'
-       */
-      facilityLocation: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'MappingRelation'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastInspection'
+       *   display name: 'OntologyVerificationState'
        */
-      lastInspection: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LineId'
+       *   display name: 'RepositoryAnchorId'
        */
-      lineId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LineName'
+       *   display name: 'TargetConceptCode'
        */
-      lineName: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface ProductionLine extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ProductionLine';
+    rid: 'ri.Isco8160CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'lineId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ProductionLine = {
+export const Isco8160CrosswalkEdge = {
   type: 'object',
-  apiName: 'ProductionLine',
+  apiName: 'Isco8160CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'lineId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ProductionLine',
+    rid: 'ri.Isco8160CrosswalkEdge',
   },
-} satisfies ProductionLine & { internalDoNotUseMetadata: { rid: string } } as ProductionLine;
+} satisfies Isco8160CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco8160CrosswalkEdge;
